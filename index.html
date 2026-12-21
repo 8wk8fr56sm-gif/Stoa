@@ -3,56 +3,98 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How Stoa handles your information.">
 <title>Stoa – Privacy Policy</title>
 <style>
   :root { color-scheme: dark; }
-  body { margin: 0; background: #000; color: #f2f2f2;
-         font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif; }
-  main { max-width: 680px; margin: 0 auto; padding: 48px 22px 64px; }
-  h1 { font-family: "New York", Georgia, "Times New Roman", serif; font-size: 34px; margin: 0 0 4px; }
-  .updated { color: #8e8e93; font-size: 14px; margin: 0 0 32px; }
-  h2 { font-size: 18px; margin: 28px 0 6px; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #000; color: #f5f5f7;
+         font: 17px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+         -webkit-font-smoothing: antialiased; }
+  main { max-width: 680px; margin: 0 auto; padding: 56px 22px 72px; }
+  header { text-align: center; margin-bottom: 40px; }
+  .logo { width: 30px; height: 47px; fill: #f5f5f7; display: block; margin: 0 auto 18px; }
+  h1 { font-family: "New York", "Iowan Old Style", Georgia, "Times New Roman", serif;
+       font-size: 38px; font-weight: 700; letter-spacing: -0.01em; margin: 0; }
+  .subtitle { font-family: "New York", "Iowan Old Style", Georgia, serif; color: #a1a1a6;
+              font-size: 18px; margin: 8px 0 0; }
+  .updated { color: #8e8e93; font-size: 14px; margin: 10px 0 0; }
+  .card { background: #1c1c1e; border-radius: 22px; padding: 6px 24px; }
+  section { padding: 20px 0; border-bottom: 1px solid #2c2c2e; }
+  section:last-child { border-bottom: none; }
+  h2 { font-size: 17px; font-weight: 600; margin: 0 0 6px; color: #f5f5f7; }
   p { color: #c7c7cc; margin: 0; }
-  a { color: #f2f2f2; }
-  footer { margin-top: 44px; font-size: 14px; color: #8e8e93; }
+  p + p { margin-top: 10px; }
+  a { color: #f5f5f7; text-decoration-color: #636366; text-underline-offset: 3px; }
+  a:hover { text-decoration-color: #f5f5f7; }
+  nav { display: flex; justify-content: center; gap: 22px; margin-top: 40px; font-size: 14px; }
+  nav a { color: #a1a1a6; text-decoration: none; }
+  nav a:hover, nav a[aria-current] { color: #f5f5f7; }
+  .copyright { text-align: center; color: #636366; font-size: 13px; margin-top: 14px; }
+  @media (max-width: 480px) { h1 { font-size: 32px; } main { padding-top: 40px; } .card { padding: 4px 18px; } }
 </style>
 </head>
 <body>
 <main>
-  <h1>Stoa Privacy Policy</h1>
-  <p class="updated">Last updated December 20, 2026</p>
-
-  <h2>The short version</h2>
-  <p>Stoa keeps only what it needs to run your account and sync your journal. There are no ads, no tracking, no analytics, and your data is never sold or shared for marketing.</p>
-
-  <h2>What Stoa stores</h2>
-  <p>When you create an account, Stoa stores your name and email address, your journal entries, the quotes you star and, if you add one, your profile photo. If you sign in with Apple, Apple may share a private relay email address instead of your real one. Your password is handled by the sign-in service and is never visible to Stoa.</p>
-
-  <h2>Where it's kept</h2>
-  <p>Your account and data are stored with Supabase, the service Stoa uses for sign-in and syncing, so they're available on any iPhone where you sign in. Each account can only read its own data. A copy is also kept on your iPhone so the app works offline.</p>
-
-  <h2>On your iPhone</h2>
-  <p>Reflections written with Apple Intelligence are created entirely on your iPhone; your journal and the quotes you read are not sent anywhere to do this. Daily quote notifications are scheduled on your iPhone, and Stoa doesn't use a push notification service.</p>
-
-  <h2>Artwork</h2>
-  <p>The paintings in Stoa are loaded from the public collections of the Art Institute of Chicago and the Cleveland Museum of Art. Like any website, their servers see a standard request for each image, but no account information is sent with it. Saving a painting to Photos only adds that one image; Stoa can't see your photo library.</p>
-
-  <h2>Tips</h2>
-  <p>Tips are processed by Apple through the App Store. Stoa never receives your payment details.</p>
-
-  <h2>Deleting your data</h2>
-  <p>Delete Account, in the Account tab, permanently deletes your account, journal, starred quotes and profile photo from Stoa's servers and from this iPhone. This can't be undone.</p>
-
-  <h2>Children</h2>
-  <p>Stoa isn't directed at children under 13 and doesn't knowingly collect their information.</p>
-
-  <h2>Changes</h2>
-  <p>If this policy changes, the updated version will appear here with a new date.</p>
-
-  <h2>Contact</h2>
-  <p>Questions about this policy? Email <a href="mailto:stoa.app.mail@gmail.com">stoa.app.mail@gmail.com</a>.</p>
-
-  <footer><a href="support.html">Support</a></footer>
+  <header>
+    <svg class="logo" viewBox="0 0 366 573" aria-hidden="true">
+  <path fill-rule="evenodd" d="M0 0H366V95L282 113H84L0 95Z M38 37H328V65L276 77H90L38 65Z
+    M0 573H366V478L282 460H84L0 478Z M38 536H328V508L276 496H90L38 508Z"/>
+  <rect x="87" y="112" width="29" height="350"/><rect x="249" y="112" width="29" height="350"/>
+  <rect x="151" y="142" width="20" height="290"/><rect x="194" y="142" width="21" height="290"/>
+</svg>
+    <h1>Privacy Policy</h1>
+    <p class="subtitle">How Stoa handles your information.</p>
+    <p class="updated">Last updated December 21, 2026</p>
+  </header>
+  <div class="card">
+    <section>
+      <h2>The short version</h2>
+      <p>Stoa keeps only what it needs to run your account and sync your journal. There are no ads, no tracking, no analytics, and your data is never sold or shared for marketing.</p>
+    </section>
+    <section>
+      <h2>What Stoa stores</h2>
+      <p>When you create an account, Stoa stores your name and email address, your journal entries, the quotes you star, the days you read and journal (for Practice) and, if you add one, your profile photo. If you sign in with Apple, Apple may share a private relay email address instead of your real one. Your password is handled by the sign-in service and is never visible to Stoa.</p>
+    </section>
+    <section>
+      <h2>Where it&#x27;s kept</h2>
+      <p>Your account and data are stored with Supabase, the service Stoa uses for sign-in and syncing, so they're available on any iPhone where you sign in. Each account can only read its own data. A copy is also kept on your iPhone so the app works offline.</p>
+    </section>
+    <section>
+      <h2>On your iPhone</h2>
+      <p>Reflections written with Apple Intelligence are created entirely on your iPhone; your journal and the quotes you read are not sent anywhere to do this. Daily quote notifications are scheduled on your iPhone, and Stoa doesn't use a push notification service.</p>
+    </section>
+    <section>
+      <h2>Artwork</h2>
+      <p>The paintings in Stoa are loaded from the public collections of the Art Institute of Chicago and the Cleveland Museum of Art. Like any website, their servers see a standard request for each image, but no account information is sent with it. Saving a painting to Photos only adds that one image; Stoa can't see your photo library.</p>
+    </section>
+    <section>
+      <h2>Stoa Plus and tips</h2>
+      <p>Stoa Plus and tips are paid for through Apple's App Store; Stoa never receives your payment details. When you buy Stoa Plus, Stoa keeps a record of the purchase with your account: which plan, Apple's purchase ID, when a subscription renews or ends, and whether it was refunded. Apple confirms this record directly, and it's used only to unlock Plus for your account. Subscriptions are managed and cancelled in Settings on your iPhone.</p>
+    </section>
+    <section>
+      <h2>Deleting your data</h2>
+      <p>Delete Account, in the Account tab, permanently deletes your account, journal, starred quotes, Practice history, Stoa Plus record and profile photo from Stoa's servers and from this iPhone. This can't be undone. Deleting your account doesn't cancel a Stoa Plus subscription; cancel it in Settings › Apple Account › Subscriptions.</p>
+    </section>
+    <section>
+      <h2>Children</h2>
+      <p>Stoa isn't directed at children under 13 and doesn't knowingly collect their information.</p>
+    </section>
+    <section>
+      <h2>Changes</h2>
+      <p>If this policy changes, the updated version will appear here with a new date.</p>
+    </section>
+    <section>
+      <h2>Contact</h2>
+      <p>Questions about this policy? Email <a href="mailto:stoa.app.mail@gmail.com">stoa.app.mail@gmail.com</a>.</p>
+    </section>
+  </div>
+  <nav>
+    <a href="index.html" aria-current="page">Privacy Policy</a>
+    <a href="support.html">Support</a>
+    <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a>
+  </nav>
+  <p class="copyright">Stoa</p>
 </main>
 </body>
 </html>
