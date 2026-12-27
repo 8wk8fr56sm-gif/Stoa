@@ -1,5 +1,11 @@
 {
   "messages": [
+     {
+      "id": "2027-01-05-new-paintings",
+      "date": "2027-01-05",
+      "title": "New paintings this week",
+      "body": "We've added works from the Cleveland Museum of Art. Enjoy!"
+    },
     {
       "id": "2026-12-27-welcome",
       "date": "2026-12-27",
