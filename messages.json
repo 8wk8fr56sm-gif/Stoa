@@ -1,5 +1,11 @@
 {
   "messages": [
+      {
+      "id": "2026-12-27-welcome",
+      "date": "2026-12-27",
+      "title": "Welcome Beta Testers",
+      "body": "Thank you for taking the time to beta test Stoa! Beta Build #15 should be arriving shortly. Thank You!"
+    },
      {
       "id": "2026-12-27-new-paintings",
       "date": "2026-12-27",
