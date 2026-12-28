@@ -1,6 +1,12 @@
 {
   "messages": [
       {
+      "id": "2026-12-28-update",
+      "date": "2026-12-28",
+      "title": "Update",
+      "body": "V1.21 is now out. Checkout the painting (i) button, practice feature in the journal section, and more!"
+    },
+      {
       "id": "2026-12-27-welcome",
       "date": "2026-12-27",
       "title": "Welcome Beta Testers",
