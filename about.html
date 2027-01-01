@@ -58,7 +58,18 @@
   .copyright { text-align: center; color: #636366; font-size: 13px; margin-top: 14px; }
   .credit { text-align: center; color: #636366; font-size: 13px; margin-top: 40px; }
 
+  /* The river: a painted ribbon winding down behind everything, from the Greek stoa at the top
+     to the meadow at the bottom. Drawn by the script at the end of the page. */
+  body { position: relative; overflow-x: hidden; }
+  .river { position: absolute; top: 0; left: 0; width: 100%; height: 0; z-index: 0; pointer-events: none;
+           opacity: 0.42; overflow: hidden; }
+  .river canvas { position: absolute; left: 0; display: block; }
+  main { position: relative; z-index: 1; }
+  /* Words stay easy to read where the river passes beneath them. */
+  h1, h2, h3, p, .eyebrow, nav a { text-shadow: 0 1px 2px rgba(0,0,0,0.7), 0 0 22px rgba(0,0,0,0.95); }
+
   @media (max-width: 760px) {
+    .river { opacity: 0.34; }
     main { padding-top: 44px; }
     h1 { font-size: 48px; }
     .tagline { font-size: 20px; }
@@ -76,6 +87,7 @@
 </style>
 </head>
 <body>
+<div class="river" aria-hidden="true"></div>
 <main>
   <header>
     <img class="app-icon" src="images/icon.png" alt="Stoa app icon" width="120" height="120">
@@ -181,5 +193,117 @@
   </nav>
   <p class="copyright">Stoa</p>
 </main>
+<script>
+// The river behind the page. It winds from top to bottom; looking through it you travel along
+// the painting, from the Greek stoa and its philosophers down to the meadow and its animals.
+// Drawn in tiles so tall pages stay within what phones allow a single canvas to be.
+(() => {
+  const box = document.querySelector('.river');
+  const art = new Image();
+  art.src = 'images/river-art.jpg';
+  const TILE = 1800;          // CSS pixels per canvas tile
+  let lastWidth = 0, lastHeight = 0, timer = 0;
+
+  function draw() {
+    if (!art.complete || !art.naturalWidth) return;
+    const W = document.documentElement.clientWidth;
+    const H = document.querySelector('main').offsetHeight;
+    if (W === lastWidth && Math.abs(H - lastHeight) < 2) return;
+    lastWidth = W; lastHeight = H;
+    box.style.height = H + 'px';
+    box.replaceChildren();
+
+    const mobile = W < 760;
+    const dpr = Math.min(window.devicePixelRatio || 1, mobile ? 2 : 1.5);
+    const half = mobile ? 92 : 165;                 // half the river's width
+    const amp = Math.min(W * (mobile ? 0.27 : 0.3), 400);
+    const wave = mobile ? 1150 : 1450;              // distance from one bend to the next
+    const start = 60, end = H - 40;
+    const tau = Math.PI * 2;
+
+    // The river's centre and width at each height: big lazy bends with a little wander.
+    const centre = y => W / 2
+      + amp * Math.sin(y / wave * tau + 0.5) * (0.8 + 0.2 * Math.sin(y / wave * 1.7))
+      + amp * 0.1 * Math.sin(y / wave * tau * 2.6 + 1.3);
+    const taper = y => {
+      const a = Math.min(Math.max((y - start) / 380, 0), 1), b = Math.min(Math.max((end - y) / 380, 0), 1);
+      const s = Math.min(a, b);
+      return s * s * (3 - 2 * s);
+    };
+    const width = y => half * taper(y) * (1 + 0.16 * Math.sin(y / wave * 3.9 + 1))
+      + (taper(y) > 0 ? 5 * Math.sin(y * 0.09) + 3 * Math.sin(y * 0.23 + 2) : 0);   // a torn-paper edge
+
+    // The painting, shown upright in overlapping scenes down the river.
+    const k = mobile ? 0.85 : 1.15;                 // CSS pixels per painting pixel
+    const sceneH = art.naturalHeight * k;
+    const overlap = sceneH * 0.4, step = sceneH - overlap;
+    const need = Math.min((half * 1.25 + amp * 0.75) / k, art.naturalWidth / 2 - 1);
+    const scenes = [];
+    for (let y = start - sceneH / 2; y < end + sceneH / 2; y += step) scenes.push(y);
+
+    for (let top = 0; top < H; top += TILE) {
+      const h = Math.min(TILE, H - top);
+      const c = document.createElement('canvas');
+      c.width = Math.round(W * dpr); c.height = Math.round(h * dpr);
+      c.style.width = W + 'px'; c.style.height = h + 'px'; c.style.top = top + 'px';
+      const g = c.getContext('2d');
+      g.scale(dpr, dpr);
+      g.translate(0, -top);
+
+      scenes.forEach((y0, i) => {
+        if (y0 > top + h || y0 + sceneH < top) return;
+        // How far along the painting this scene is: stoa at the top, meadow at the bottom.
+        const p = Math.min(Math.max((y0 + sceneH / 2 - start) / (end - start), 0), 1);
+        const u = need + (art.naturalWidth - 2 * need) * p;
+        const x = centre(y0 + sceneH / 2) - u * k;
+        // Each scene fades in over the one above it.
+        const s = document.createElement('canvas');
+        s.width = c.width; s.height = Math.ceil(sceneH * dpr);
+        const sg = s.getContext('2d');
+        sg.scale(dpr, dpr);
+        sg.drawImage(art, x, 0, art.naturalWidth * k, sceneH);
+        if (i > 0) {
+          // One fill over the whole scene: destination-in clears anything outside what's drawn.
+          sg.globalCompositeOperation = 'destination-in';
+          const fade = sg.createLinearGradient(0, 0, 0, sceneH);
+          fade.addColorStop(0, 'rgba(0,0,0,0)'); fade.addColorStop(overlap / sceneH, 'rgba(0,0,0,1)');
+          fade.addColorStop(1, 'rgba(0,0,0,1)');
+          sg.fillStyle = fade; sg.fillRect(0, 0, W, sceneH);
+        }
+        g.drawImage(s, 0, y0, W, sceneH);
+      });
+
+      // Keep only the river, its banks softly feathered.
+      g.globalCompositeOperation = 'destination-in';
+      const layers = 8, feather = 0.4;
+      const m = document.createElement('canvas');
+      m.width = c.width; m.height = c.height;
+      const mg = m.getContext('2d');
+      mg.scale(dpr, dpr); mg.translate(0, -top);
+      for (let j = 0; j < layers; j++) {
+        const f = 1 - feather * j / layers;
+        mg.globalAlpha = 1 / layers;
+        mg.globalCompositeOperation = 'lighter';     // layers add up, so the middle is fully shown
+        mg.beginPath();
+        const ys = [];
+        for (let y = Math.max(start, top - 20); y <= Math.min(end, top + h + 20); y += 6) ys.push(y);
+        ys.forEach((y, n) => { const x = centre(y) - width(y) * f; n ? mg.lineTo(x, y) : mg.moveTo(x, y); });
+        ys.slice().reverse().forEach(y => mg.lineTo(centre(y) + width(y) * f, y));
+        mg.closePath();
+        mg.fill();
+      }
+      g.setTransform(1, 0, 0, 1, 0, 0);
+      g.drawImage(m, 0, 0);
+      box.appendChild(c);
+    }
+  }
+
+  const redraw = () => { clearTimeout(timer); timer = setTimeout(draw, 120); };
+  art.onload = draw;
+  if (art.complete) draw();
+  window.addEventListener('resize', redraw);
+  if ('ResizeObserver' in window) new ResizeObserver(redraw).observe(document.querySelector('main'));
+})();
+</script>
 </body>
 </html>
