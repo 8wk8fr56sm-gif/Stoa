@@ -271,6 +271,7 @@
           sg.fillStyle = fade; sg.fillRect(0, 0, W, sceneH);
         }
         g.drawImage(s, 0, y0, W, sceneH);
+        s.width = s.height = 0;   // free it now: iPhones cap the memory all canvases can use
       });
 
       // Keep only the river, its banks softly feathered.
@@ -294,6 +295,7 @@
       }
       g.setTransform(1, 0, 0, 1, 0, 0);
       g.drawImage(m, 0, 0);
+      m.width = m.height = 0;     // free the mask too
       box.appendChild(c);
     }
   }
